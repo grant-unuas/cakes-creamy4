@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cakes &amp; Creamery - Premium Ice Cream</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#A259FF", 
+              "background-light": "#F3E5F5",
+              "background-dark": "#2D0B51",
+              "gold": "#FFD700",
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              body: ["Poppins", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1.5rem",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .text-gold {
+            color: #FFD700;
+        }
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .bg-glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .animate-spin-slow {
+            animation: spin 20s linear infinite;
+        }
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .scale-up {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease;
+        }
+        .scale-up.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .bounce-in {
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .bounce-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .rotate-in {
+            opacity: 0;
+            transform: rotate(-180deg) scale(0.5);
+            transition: all 1s ease;
+        }
+        .rotate-in.visible {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+        .flip-in {
+            opacity: 0;
+            transform: rotateY(-90deg);
+            transition: all 0.8s ease;
+        }
+        .flip-in.visible {
+            opacity: 1;
+            transform: rotateY(0deg);
+        }
+        .zoom-blur {
+            opacity: 0;
+            transform: scale(1.2);
+            filter: blur(5px);
+            transition: all 0.8s ease;
+        }
+        .zoom-blur.visible {
+            opacity: 1;
+            transform: scale(1);
+            filter: blur(0px);
+        }
+        .slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        .slide-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6D28D9, #4C1D95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        .loader-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loading-text {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-align: center;
+            padding: 0 1rem;
+            max-width: 100vw;
+            overflow: hidden;
+        }
+        .loading-text span {
+            display: inline-block;
+            margin: 0 0.02em;
+        }
+        @media (min-width: 480px) {
+            .loading-text {
+                font-size: 1.2rem;
+            }
+        }
+        @media (min-width: 640px) {
+            .loading-text {
+                font-size: 1.8rem;
+                margin: 0 0.05em;
+            }
+        }
+        .loading-text span {
+            animation: wave 1.5s ease-in-out infinite;
+        }
+        .loading-text span:nth-child(1) { animation-delay: 0s; }
+        .loading-text span:nth-child(2) { animation-delay: 0.1s; }
+        .loading-text span:nth-child(3) { animation-delay: 0.2s; }
+        .loading-text span:nth-child(4) { animation-delay: 0.3s; }
+        .loading-text span:nth-child(5) { animation-delay: 0.4s; }
+        .loading-text span:nth-child(6) { animation-delay: 0.5s; }
+        .loading-text span:nth-child(7) { animation-delay: 0.6s; }
+        .loading-text span:nth-child(8) { animation-delay: 0.7s; }
+        .loading-text span:nth-child(9) { animation-delay: 0.8s; }
+        .loading-text span:nth-child(10) { animation-delay: 0.9s; }
+        .loading-text span:nth-child(11) { animation-delay: 1.0s; }
+        .loading-text span:nth-child(12) { animation-delay: 1.1s; }
+        .loading-text span:nth-child(13) { animation-delay: 1.2s; }
+        .loading-text span:nth-child(14) { animation-delay: 1.3s; }
+        .loading-text span:nth-child(15) { animation-delay: 1.4s; }
+        .loading-text span:nth-child(16) { animation-delay: 1.5s; }
+        @keyframes wave {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-20px);
+            }
+        }
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6D28D9, #4C1D95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        .loader-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .ice-cream-loader {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(#FFD700, #FFA500, #FFD700);
+            animation: scoop-spin 1.5s linear infinite;
+            position: relative;
+        }
+        .ice-cream-loader::before {
+            content: '🍦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            animation: bounce 1s ease-in-out infinite alternate;
+        }
+        @keyframes scoop-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes bounce {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-[#6D28D9] to-[#4C1D95] text-white dark:from-[#391970] dark:to-[#2A0E5C] antialiased overflow-x-hidden">
+
+<div class="relative min-h-screen">
+<div class="absolute top-[-50px] left-[-100px] w-64 h-64 bg-primary/30 rounded-full filter blur-3xl opacity-50"></div>
+<div class="absolute top-1/4 right-[-120px] w-72 h-72 bg-gold/20 rounded-full filter blur-3xl opacity-40"></div>
+<div class="absolute bottom-1/2 left-[-80px] w-56 h-56 bg-primary/20 rounded-full filter blur-3xl opacity-50"></div>
+<div class="absolute bottom-0 right-[-100px] w-64 h-64 bg-gold/10 rounded-full filter blur-3xl opacity-40"></div>
+<div class="relative w-full max-w-7xl mx-auto px-4 z-10">
+<header class="sticky top-0 z-50 bg-gradient-to-b from-[#6D28D9]/80 to-[#4C1D95]/80 backdrop-blur-lg -mx-4 px-4 py-4">
+<div class="w-full flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gold text-4xl">icecream</span>
+<a href="index.html" class="text-xl md:text-2xl font-bold font-display hover:text-gold transition">Cakes &amp; Creamery</a>
+</div>
+<nav class="hidden md:flex items-center gap-8 text-white/90 font-semibold">
+<a class="hover:text-gold transition" href="#flavours">Flavours</a>
+<a class="hover:text-gold transition" href="#why-us">Why Us</a>
+<a class="hover:text-gold transition" href="#deals">Deals</a>
+<a class="hover:text-gold transition" href="#location">Location</a>
+<a class="bg-gold text-purple-900 font-bold py-2 px-6 rounded-full shadow-lg hover:bg-yellow-400 transition transform hover:scale-105 duration-300" href="#order">
+                    Order Now
+                </a>
+</nav>
+<button class="md:hidden text-white text-3xl" onclick="toggleMenu()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden" onclick="closeMenu()"></div>
+<!-- Mobile Menu Sidebar -->
+<nav id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-gradient-to-b from-[#6D28D9] to-[#4C1D95] transform translate-x-full transition-transform duration-300 z-50 md:hidden">
+<div class="p-6 space-y-6">
+<div class="flex items-center justify-between mb-8">
+<span class="text-xl font-bold font-display text-gold">Menu</span>
+<button onclick="closeMenu()" class="text-white text-2xl">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<a class="block text-white/90 font-semibold hover:text-gold transition py-2" href="#flavours" onclick="closeMenu()">Flavours</a>
+<a class="block text-white/90 font-semibold hover:text-gold transition py-2" href="#why-us" onclick="closeMenu()">Why Us</a>
+<a class="block text-white/90 font-semibold hover:text-gold transition py-2" href="#deals" onclick="closeMenu()">Deals</a>
+<a class="block text-white/90 font-semibold hover:text-gold transition py-2" href="#location" onclick="closeMenu()">Location</a>
+<a class="block bg-gold text-purple-900 font-bold py-3 px-6 rounded-full shadow-lg text-center mt-4" href="#order" onclick="closeMenu()">
+Order Now
+</a>
+</div>
+</nav>
+</header>
+<main>
+<section class="flex flex-col lg:flex-row items-center text-center lg:text-left gap-12 lg:gap-8 py-20" id="hero">
+<div class="lg:w-1/2 space-y-6">
+<h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold font-display text-gold leading-tight">Buy 2 Scoop, Get 1 Scoop Free!</h1>
+<p class="text-lg text-white/80 max-w-xl mx-auto lg:mx-0">Indulge in the creamiest, dreamiest scoops crafted with love and the finest ingredients. Your taste buds will thank you!</p>
+<div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+<a class="bg-gold text-purple-900 font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:bg-yellow-400 transition transform hover:scale-105 duration-300" href="#order">
+                            Order Now on WhatsApp
+                        </a>
+<a class="bg-white/20 text-white font-bold py-3 px-8 rounded-full text-lg border border-white/30 hover:bg-white/30 transition transform hover:scale-105 duration-300" href="#deals">
+                            View Menu
+                        </a>
+</div>
+</div>
+<div class="lg:w-1/2 relative mt-8 lg:mt-0">
+<img alt="Two scoops of ice cream in a cup" class="w-full max-w-md mx-auto relative z-10 drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP9gz-dE7j2kjLe3UWCWbNem5HZQ_gy1PN1Mu02381-J2-uO4M4MqFzQECw94lJVxHSthfQv6fC4uIOSib6navVbKnVOnOrzny4JfMYjperINqqqeZ9rwIjiK8R8HXZNTUXnnwmevWGFmLLzmiWmJ_a4XwQtKR1Nj0BdyVpjvhtPutHQj3dDNxAiUOGyC5oIPx2zzMNxxHuKKpwGPYuSx61fiEFdkfndJC65Fa4Orcm5f-4ebCoDpXuVzjJF_5F8kK8k3ykNRrZ3RI"/>
+<div class="absolute inset-0 bg-primary/20 rounded-full filter blur-3xl"></div>
+<div class="absolute top-1/2 left-1/2 w-4/5 h-4/5 -translate-x-1/2 -translate-y-1/2 border-4 border-dashed border-white/20 rounded-full animate-spin-slow"></div>
+</div>
+</section>
+<section class="py-24" id="flavours">
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-display text-gold text-center mb-8 md:mb-16 fade-in">Our Delicious Flavours</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+<div class="bg-glass rounded text-center p-6 flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 bounce-in">
+<span class="material-symbols-outlined text-4xl text-gold">icecream</span>
+<h3 class="font-bold text-lg mb-1">Vanilla</h3>
+<p class="text-sm text-white/70">A timeless classic with a rich, creamy taste and pure vanilla bean specks.</p>
+</div>
+<div class="bg-glass rounded text-center p-6 flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 rotate-in">
+<span class="material-symbols-outlined text-4xl text-gold">cookie</span>
+<h3 class="font-bold text-lg mb-1">Stracciatella</h3>
+<p class="text-sm text-white/70">Creamy sweet cream with delicate, crunchy shavings of dark chocolate.</p>
+</div>
+<div class="bg-glass rounded text-center p-6 flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 flip-in">
+<span class="material-symbols-outlined text-4xl text-gold">cake</span>
+<h3 class="font-bold text-lg mb-1">Salted Caramel</h3>
+<p class="text-sm text-white/70">A perfect balance of sweet and salty with a buttery smooth finish.</p>
+</div>
+<div class="bg-glass rounded text-center p-6 flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 zoom-blur">
+<span class="material-symbols-outlined text-4xl text-gold">bakery_dining</span>
+<h3 class="font-bold text-lg mb-1">Chocolate Caramel</h3>
+<p class="text-sm text-white/70">Decadent chocolate ice cream swirled with gooey, rich caramel ribbons.</p>
+</div>
+<div class="bg-glass rounded text-center p-6 flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 sm:col-span-2 md:col-span-1 lg:col-auto scale-up">
+<span class="material-symbols-outlined text-4xl text-gold">liquor</span>
+<h3 class="font-bold text-lg mb-1">Baileys</h3>
+<p class="text-sm text-white/70">A sophisticated scoop infused with the smooth, warming taste of Irish cream.</p>
+</div>
+</div>
+</section>
+<section class="py-24" id="why-us">
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-display text-gold text-center mb-8 md:mb-16 fade-in">Why Choose Us?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+<div class="bg-white/10 p-8 rounded slide-left">
+<span class="material-symbols-outlined text-5xl text-gold mb-4">eco</span>
+<h3 class="text-xl font-bold mb-2">Fresh Ingredients</h3>
+<p class="text-white/80">We source only the best local and seasonal ingredients for an unforgettable taste.</p>
+</div>
+<div class="bg-white/10 p-8 rounded bounce-in">
+<span class="material-symbols-outlined text-5xl text-gold mb-4">water_drop</span>
+<h3 class="text-xl font-bold mb-2">Creamy Texture</h3>
+<p class="text-white/80">Our unique churning process creates the smoothest, most luxurious ice cream.</p>
+</div>
+<div class="bg-white/10 p-8 rounded flip-in">
+<span class="material-symbols-outlined text-5xl text-gold mb-4">diamond</span>
+<h3 class="text-xl font-bold mb-2">Premium Mix</h3>
+<p class="text-white/80">Unique and decadent flavor combinations you won't find anywhere else.</p>
+</div>
+<div class="bg-white/10 p-8 rounded slide-right">
+<span class="material-symbols-outlined text-5xl text-gold mb-4">local_shipping</span>
+<h3 class="text-xl font-bold mb-2">Fast Delivery</h3>
+<p class="text-white/80">Your favorite treats delivered to your doorstep, quick and cold.</p>
+</div>
+</div>
+</section>
+<section class="py-24" id="deals">
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-display text-gold text-center mb-8 md:mb-16 fade-in">Pricing &amp; Deals</h2>
+<div class="max-w-4xl mx-auto flex flex-col lg:flex-row gap-8 items-stretch">
+<div class="bg-white/10 p-8 rounded w-full lg:w-2/3 slide-left">
+<h3 class="text-2xl font-bold mb-6 text-center">Our Menu</h3>
+<ul class="space-y-4 text-lg">
+<li class="flex justify-between border-b border-white/20 pb-2"><span>Single Scoop</span><span class="font-bold">₦1,500</span></li>
+<li class="flex justify-between border-b border-white/20 pb-2"><span>Double Scoop</span><span class="font-bold">₦3,000</span></li>
+<li class="flex justify-between border-b border-white/20 pb-2"><span>Triple Scoop</span><span class="font-bold">₦3,500</span></li>
+<li class="flex justify-between border-b border-white/20 pb-2"><span>Take-home Pint</span><span class="font-bold">₦4,000</span></li>
+<li class="flex justify-between"><span>Toppings</span><span class="font-bold">+₦2000</span></li>
+</ul>
+</div>
+<div class="bg-gold text-purple-900 p-8 rounded w-full lg:w-1/3 flex flex-col justify-center items-center text-center shadow-2xl scale-105 slide-right">
+<h3 class="text-3xl font-extrabold font-display">Special Offer!</h3>
+<p class="text-xl font-bold mt-2">Buy 2 Scoops,</p>
+<p class="text-5xl font-extrabold font-display my-2">Get 1</p>
+<p class="text-2xl font-bold bg-purple-900 text-gold px-4 py-1 rounded-md inline-block">FREE!</p>
+</div>
+</div>
+</section>
+<section class="py-24" id="order">
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-display text-gold text-center mb-8 fade-in">Place Your Order</h2>
+<div class="max-w-2xl mx-auto bg-white/10 p-8 rounded scale-up">
+<form id="orderForm" class="space-y-6">
+<div>
+<label class="block text-white font-semibold mb-2">Order Type</label>
+<select class="w-full p-3 rounded bg-purple-900 text-white border border-white/30" required>
+<option value="" class="bg-purple-900 text-white">Select order type</option>
+<option value="single" class="bg-purple-900 text-white">Single Scoop - ₦1,500</option>
+<option value="double" class="bg-purple-900 text-white">Double Scoop - ₦3,000</option>
+<option value="triple" class="bg-purple-900 text-white">Triple Scoop - ₦3,500</option>
+<option value="pint" class="bg-purple-900 text-white">Take-home Pint - ₦4,000</option>
+</select>
+</div>
+<div>
+<label class="block text-white font-semibold mb-2">Flavor</label>
+<select class="w-full p-3 rounded bg-purple-900 text-white border border-white/30" required>
+<option value="" class="bg-purple-900 text-white">Choose flavor</option>
+<option value="vanilla" class="bg-purple-900 text-white">Vanilla</option>
+<option value="stracciatella" class="bg-purple-900 text-white">Stracciatella</option>
+<option value="salted-caramel" class="bg-purple-900 text-white">Salted Caramel</option>
+<option value="chocolate-caramel" class="bg-purple-900 text-white">Chocolate Caramel</option>
+<option value="baileys" class="bg-purple-900 text-white">Baileys</option>
+</select>
+</div>
+<div>
+<label class="block text-white font-semibold mb-2">Quantity</label>
+<input type="number" min="1" value="1" class="w-full p-3 rounded bg-white/20 text-white border border-white/30" required>
+</div>
+<div>
+<label class="block text-white font-semibold mb-2">Your Name</label>
+<input type="text" class="w-full p-3 rounded bg-white/20 text-white border border-white/30" required>
+</div>
+<div>
+<label class="block text-white font-semibold mb-2">Phone Number</label>
+<input type="tel" class="w-full p-3 rounded bg-white/20 text-white border border-white/30" required>
+</div>
+<button type="submit" class="w-full bg-gold text-purple-900 font-bold py-3 px-6 rounded-full text-lg shadow-lg hover:bg-yellow-400 transition">
+Place Order via WhatsApp
+</button>
+</form>
+</div>
+</section>
+<section class="py-24 text-center" id="location">
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-display text-gold text-center mb-8 fade-in">Come Visit Us!</h2>
+<div class="flex flex-col items-center justify-center gap-4 text-lg">
+<div class="flex flex-col sm:flex-row items-center gap-2 slide-up text-center sm:text-left">
+<span class="material-symbols-outlined text-gold text-3xl">location_on</span>
+<p class="text-white/90 text-sm sm:text-base">Shop 15 Davidstar Plaza opposite Okay Hotel, Ozoro.</p>
+</div>
+<div class="flex items-center gap-2 text-white/80 slide-up">
+<span class="material-symbols-outlined text-gold text-2xl">schedule</span>
+<p>Open Daily: 12 PM - 10 PM</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-white/20 pt-12 pb-12 mt-12 text-center">
+<div class="container mx-auto">
+<div class="flex justify-center items-center gap-6 mb-8 bounce-in">
+<a class="text-white/70 hover:text-gold transition-colors" href="#">
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12.315 2c-4.42 0-7.998 3.58-7.998 8.001 0 1.603.464 3.098 1.287 4.394-.037.022-.073.045-.11.069C4.646 15.08 2 16.32 2 16.32s2.052 1.63 4.962 2.502c-.088.45-.132.91-.132 1.378 0 4.42 3.578 8 7.998 8s7.998-3.58 7.998-8c0-4.42-3.578-8-7.998-8zm0 2c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6zm-4.5 9.001c.828 0 1.5.672 1.5 1.5s-.672 1.5-1.5 1.5-1.5-.672-1.5-1.5.672-1.5 1.5-1.5zm9 0c.828 0 1.5.672 1.5 1.5s-.672 1.5-1.5 1.5-1.5-.672-1.5-1.5.672-1.5 1.5-1.5z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="text-white/70 hover:text-gold transition-colors" href="#">
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="text-white/70 hover:text-gold transition-colors" href="#">
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
+</a>
+</div>
+<nav class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mb-8 text-white/80">
+<a class="hover:text-gold transition" href="#flavours">Flavours</a>
+<a class="hover:text-gold transition" href="#why-us">Why Us</a>
+<a class="hover:text-gold transition" href="#deals">Deals</a>
+<a class="hover:text-gold transition" href="#location">Location</a>
+</nav>
+<p class="text-white/50 text-sm">© 2025 Cakes &amp; Creamery. All Rights Reserved.</p>
+</div>
+</footer>
+</div>
+</div>
+
+<!-- Processing Popup -->
+<div id="processingPopup" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+<div class="bg-white/10 backdrop-blur-lg p-8 rounded-lg max-w-md mx-4 text-center">
+<div class="animate-spin text-6xl text-gold mb-4">⏳</div>
+<h3 class="text-2xl font-bold text-gold mb-4">Processing Order...</h3>
+<p class="text-white">Please wait while we prepare your order details.</p>
+</div>
+</div>
+
+<!-- Payment Popup -->
+<div id="paymentPopup" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+<div class="bg-white/10 backdrop-blur-lg p-8 rounded-lg max-w-md mx-4 text-center">
+<span class="material-symbols-outlined text-6xl text-gold mb-4">payment</span>
+<h3 class="text-2xl font-bold text-gold mb-4">Complete Payment</h3>
+<div class="bg-gold text-purple-900 p-4 rounded mb-6">
+<h4 class="font-bold mb-2">Payment Details</h4>
+<p class="text-sm"><strong>Bank:</strong> Moniepoint</p>
+<p class="text-sm"><strong>Account:</strong> 8148416397</p>
+<p class="text-sm"><strong>Name:</strong> Grant Unuas</p>
+</div>
+<div class="space-y-3">
+<button onclick="confirmOrder()" class="w-full bg-gold text-purple-900 font-bold py-3 px-6 rounded-full">
+Confirm & Send Order
+</button>
+<button onclick="closePayment()" class="w-full bg-white/20 text-white font-bold py-2 px-6 rounded-full">
+Cancel
+</button>
+</div>
+</div>
+</div>
+
+<!-- Receipt Popup -->
+<div id="receiptPopup" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+<div class="bg-white/10 backdrop-blur-lg p-8 rounded-lg max-w-md mx-4 text-center">
+<span class="material-symbols-outlined text-6xl text-gold mb-4">receipt</span>
+<h3 class="text-2xl font-bold text-gold mb-4">Payment Receipt</h3>
+<p class="text-white mb-4">Order sent to WhatsApp! Please send your payment receipt to complete the order.</p>
+<div class="bg-gold text-purple-900 p-4 rounded mb-4">
+<p class="text-sm font-bold">Send payment screenshot to:</p>
+<p class="text-sm">WhatsApp: 08148416397</p>
+</div>
+<button onclick="closeReceipt()" class="bg-gold text-purple-900 font-bold py-2 px-6 rounded-full">
+Close
+</button>
+</div>
+</div>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const overlay = document.getElementById('mobile-overlay');
+    
+    if (menu.classList.contains('translate-x-full')) {
+        menu.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+    } else {
+        menu.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+    }
+}
+
+function closeMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const overlay = document.getElementById('mobile-overlay');
+    
+    menu.classList.add('translate-x-full');
+    overlay.classList.add('hidden');
+}
+
+let orderData = {};
+
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Store order data
+    orderData = {
+        orderType: this.querySelector('select').value,
+        flavor: this.querySelectorAll('select')[1].value,
+        quantity: this.querySelector('input[type="number"]').value,
+        name: this.querySelector('input[type="text"]').value,
+        phone: this.querySelector('input[type="tel"]').value
+    };
+    
+    // Show processing
+    document.getElementById('processingPopup').classList.remove('hidden');
+    
+    // After 2 seconds, show payment popup
+    setTimeout(() => {
+        document.getElementById('processingPopup').classList.add('hidden');
+        document.getElementById('paymentPopup').classList.remove('hidden');
+    }, 2000);
+});
+
+function confirmOrder() {
+    const message = `Hi! I'd like to order:\n\nOrder: ${orderData.orderType}\nFlavor: ${orderData.flavor}\nQuantity: ${orderData.quantity}\nName: ${orderData.name}\nPhone: ${orderData.phone}`;
+    const whatsappUrl = `https://wa.me/2348148416397?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+    
+    // Show receipt popup
+    document.getElementById('paymentPopup').classList.add('hidden');
+    document.getElementById('receiptPopup').classList.remove('hidden');
+}
+
+function closePayment() {
+    document.getElementById('paymentPopup').classList.add('hidden');
+}
+
+function closeReceipt() {
+    document.getElementById('receiptPopup').classList.add('hidden');
+}
+
+// Scroll animations
+function animateOnScroll() {
+    const elements = document.querySelectorAll('.fade-in, .slide-left, .slide-right, .scale-up, .bounce-in, .rotate-in, .flip-in, .zoom-blur, .slide-up');
+    
+    elements.forEach((element, index) => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+            setTimeout(() => {
+                element.classList.add('visible');
+            }, index * 100); // Stagger animations
+        }
+    });
+}
+
+window.addEventListener('scroll', animateOnScroll);
+window.addEventListener('load', animateOnScroll);
+
+
+</script>
+</body></html>
